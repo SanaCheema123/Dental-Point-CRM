@@ -1,0 +1,80 @@
+.dashboard-body { margin: 0; background: #edf3fa; }
+.dashboard-shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+.sidebar {
+  background: #10233d; color: white; padding: 24px 18px; display: flex; flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.sidebar-brand span { display: block; color: rgba(255,255,255,.65); font-size: 12px; }
+.sidebar-nav { display: grid; gap: 10px; }
+.nav-tab {
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); color: white;
+  border-radius: 14px; padding: 14px 16px; text-align: left; cursor: pointer; font-weight: 600;
+}
+.nav-tab.active, .nav-tab:hover { background: rgba(14,124,134,.28); border-color: rgba(14,124,134,.5); }
+.sidebar-footer { margin-top: auto; display: grid; gap: 12px; }
+.dashboard-main { padding: 28px; }
+.dash-topbar {
+  display: flex; justify-content: space-between; align-items: start; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.user-chip {
+  background: white; border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px;
+  display: grid; gap: 4px; box-shadow: var(--shadow);
+}
+.user-chip span { color: var(--muted); font-size: 12px; }
+.dash-section { display: none; }
+.dash-section.active { display: block; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+.metric-card, .panel-card {
+  background: white; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+}
+.metric-card { padding: 20px; }
+.metric-card span { display: block; color: var(--muted); margin-bottom: 8px; }
+.metric-card strong { font-size: 2rem; color: var(--dark); }
+.content-grid { display: grid; gap: 16px; }
+.content-grid.two-col { grid-template-columns: 1.25fr .75fr; }
+.panel-card { padding: 22px; }
+.panel-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.panel-head span { color: var(--muted); font-size: .94rem; }
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.data-table th, .data-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.data-table th { color: var(--muted); font-size: .9rem; }
+.pipeline-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.pipeline-column {
+  border: 1px solid var(--line); border-radius: 18px; background: #f8fbff; padding: 14px;
+}
+.pipeline-column h3 { margin-bottom: 12px; font-size: 1rem; }
+.pipeline-item {
+  border: 1px solid var(--line); background: white; border-radius: 14px; padding: 12px; margin-bottom: 10px;
+}
+.pipeline-item strong { display: block; margin-bottom: 4px; }
+.badge {
+  display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+}
+.badge.green { background: #eaf8ef; color: #2c7d4c; }
+.badge.amber { background: #fff4df; color: #8a6216; }
+.badge.red { background: #fde8e8; color: #a54a4a; }
+.badge.blue { background: #e9f2ff; color: #2f5ea9; }
+.notes-list { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 12px; }
+.summary-stack, .stack-cards, .settings-grid { display: grid; gap: 12px; }
+.summary-box, .stack-card, .setting-box {
+  border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #f9fbff;
+}
+.summary-box strong, .stack-card strong, .setting-box strong { display: block; margin-bottom: 6px; }
+.settings-grid { grid-template-columns: repeat(2, 1fr); }
+.status-chip {
+  display: inline-block; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.status-chip.confirmed { background: #eaf8ef; color: #2c7d4c; }
+.status-chip.pending { background: #fff4df; color: #8a6216; }
+.status-chip.cancelled, .status-chip.overdue { background: #fde8e8; color: #a54a4a; }
+.status-chip.completed, .status-chip.paid { background: #e9f2ff; color: #2f5ea9; }
+.status-chip.booked { background: #edf4ff; color: #305381; }
+
+@media (max-width: 1100px) {
+  .dashboard-shell { grid-template-columns: 1fr; }
+  .sidebar { position: sticky; top: 0; z-index: 10; }
+  .metric-grid, .content-grid.two-col, .pipeline-board, .settings-grid { grid-template-columns: 1fr; }
+}

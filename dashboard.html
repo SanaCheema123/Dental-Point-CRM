@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Point CRM Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/crm.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">🦷</div>
+        <div>
+          <strong>Dental Point</strong>
+          <span>CRM Dashboard</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-tab active" data-target="overview">Overview</button>
+        <button class="nav-tab" data-target="leads">Leads</button>
+        <button class="nav-tab" data-target="patients">Patients</button>
+        <button class="nav-tab" data-target="appointments">Appointments</button>
+        <button class="nav-tab" data-target="billing">Billing</button>
+        <button class="nav-tab" data-target="packages">Deals & Packages</button>
+        <button class="nav-tab" data-target="staff">Staff</button>
+        <button class="nav-tab" data-target="settings">Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-outline full">View Website</a>
+        <button id="logoutBtn" class="btn btn-secondary full dark">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dash-topbar">
+        <div>
+          <p class="eyebrow">Clinic operations</p>
+          <h1>Dental CRM Dashboard</h1>
+        </div>
+        <div class="user-chip">
+          <span>Logged in as</span>
+          <strong id="activeUserName">Admin</strong>
+        </div>
+      </header>
+
+      <section id="overview" class="dash-section active">
+        <div class="metric-grid">
+          <article class="metric-card"><span>Total Patients</span><strong id="metricPatients">0</strong></article>
+          <article class="metric-card"><span>Open Leads</span><strong id="metricLeads">0</strong></article>
+          <article class="metric-card"><span>Today's Appointments</span><strong id="metricAppointments">0</strong></article>
+          <article class="metric-card"><span>Pending Payments</span><strong id="metricPending">PKR 0</strong></article>
+        </div>
+        <div class="content-grid two-col">
+          <article class="panel-card">
+            <div class="panel-head"><h2>Lead Pipeline</h2><span>Commercial overview</span></div>
+            <div id="pipelineBoard" class="pipeline-board"></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-head"><h2>Quick Notes</h2><span>Front desk tasks</span></div>
+            <ul class="notes-list">
+              <li>Call no-show patients before closing time.</li>
+              <li>Confirm whitening package leads from website.</li>
+              <li>Review implant inquiries for next-week slots.</li>
+              <li>Update seasonal campaigns in Deals & Packages.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="leads" class="dash-section">
+        <div class="panel-card">
+          <div class="panel-head"><h2>Lead Management</h2><span>Website inquiries + manual entries</span></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Phone</th><th>Interest</th><th>Status</th><th>Package</th><th>Source</th></tr></thead><tbody id="leadsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="patients" class="dash-section">
+        <div class="panel-card">
+          <div class="panel-head"><h2>Patient Registry</h2><span>Profiles, follow-up, and notes</span></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Patient</th><th>Phone</th><th>Last Visit</th><th>Next Visit</th><th>Treatment</th><th>Balance</th></tr></thead><tbody id="patientsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="appointments" class="dash-section">
+        <div class="panel-card">
+          <div class="panel-head"><h2>Appointments Desk</h2><span>Consultations, treatment visits, emergency queue</span></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Dentist</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="billing" class="dash-section">
+        <div class="content-grid two-col">
+          <article class="panel-card">
+            <div class="panel-head"><h2>Invoices</h2><span>Deposits, due amounts, package billing</span></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Invoice</th><th>Patient</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody id="billingTable"></tbody></table></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-head"><h2>Payment Summary</h2><span>Snapshot</span></div>
+            <div id="paymentSummary" class="summary-stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="packages" class="dash-section">
+        <div class="content-grid two-col">
+          <article class="panel-card">
+            <div class="panel-head"><h2>Deals</h2><span>Campaigns being tracked</span></div>
+            <div id="dealsList" class="stack-cards"></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-head"><h2>Packages</h2><span>Treatment bundles</span></div>
+            <div id="packagesList" class="stack-cards"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="staff" class="dash-section">
+        <div class="panel-card">
+          <div class="panel-head"><h2>Staff Workflow</h2><span>Doctors, assistants, front desk</span></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Shift</th><th>Focus</th><th>Status</th></tr></thead><tbody id="staffTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="settings" class="dash-section">
+        <div class="content-grid two-col">
+          <article class="panel-card">
+            <div class="panel-head"><h2>Clinic Settings</h2><span>Editable later</span></div>
+            <div id="settingsList" class="settings-grid"></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-head"><h2>Implementation Notes</h2><span>Upgrade path</span></div>
+            <ul class="notes-list">
+              <li>Replace localStorage with Supabase or Firebase for real multi-user access.</li>
+              <li>Add role-based authentication for admin, dentist, receptionist, and assistant.</li>
+              <li>Connect WhatsApp API or SMS gateway for reminders.</li>
+              <li>Add treatment charting, medical history, and document uploads.</li>
+              <li>Add branch management if Dental Point expands to multiple locations.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/crm.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Point CRM Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <section class="auth-card card">
+      <a href="index.html" class="back-link">← Back to Website</a>
+      <p class="eyebrow">Secure access</p>
+      <h1>Dental CRM Login</h1>
+      <p class="muted-copy">Use the demo admin credentials below or replace them later with real authentication.</p>
+      <form id="loginForm" class="auth-form">
+        <label>
+          Email
+          <input type="email" id="loginEmail" value="admin@dentalpoint.pk" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" value="Admin123!" required />
+        </label>
+        <button type="submit" class="btn btn-primary full">Login</button>
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+      <div class="card auth-note">
+        <strong>Demo Credentials</strong>
+        <span>admin@dentalpoint.pk</span>
+        <span>Admin123!</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
